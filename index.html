@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリーン・華やか 香りの教室 — Bar SPEC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5EFE2; --paper-2:#FBF7EE; --card:#FFFFFF;
+    --ink:#221C14; --ink-soft:#4A4235; --muted:#8A7E68;
+    --gold:#B6902F; --gold-deep:#9A7822; --amber:#C67A22;
+    --line:rgba(120,95,40,.28); --line-soft:rgba(120,95,40,.14);
+    --f-fruit:#C9762A;  --f-floral:#A8688A; --f-clean:#4E8A86; --f-light:#7E9A44;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  body{background:var(--paper);color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;display:flex;justify-content:center;padding:32px 16px;}
+  .sheet{width:100%;max-width:860px;background:radial-gradient(120% 55% at 50% 0%, rgba(182,144,47,.08), transparent 60%),linear-gradient(180deg,var(--paper-2) 0%, var(--paper) 45%);border:1px solid var(--line);border-radius:6px;padding:40px 44px 40px;position:relative;overflow:hidden;}
+  .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;}
+  .eyebrow .dot{color:var(--amber);margin:0 .6em;}
+  h1{font-family:"Fraunces",serif;font-weight:600;font-size:34px;line-height:1.15;margin:10px 0 4px;color:var(--ink);}
+  h1 .en{display:block;font-size:12.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:400;margin-top:8px;}
+
+  .tabs{display:flex;gap:8px;margin:20px 0 6px;border-bottom:1px solid var(--line);flex-wrap:wrap;}
+  .tab{appearance:none;border:1px solid var(--line);border-bottom:none;background:transparent;color:var(--ink-soft);cursor:pointer;font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:700;padding:10px 16px;border-radius:7px 7px 0 0;position:relative;top:1px;display:flex;align-items:center;gap:8px;transition:.15s;}
+  .tab .n{font-family:"Fraunces",serif;font-size:11px;color:var(--muted);}
+  .tab:hover{background:rgba(182,144,47,.08);}
+  .tab.on{background:var(--card);color:var(--ink);box-shadow:0 -2px 0 var(--amber) inset;}
+  .tab:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+  .tab.locked{color:var(--muted);}
+  .tab .lk{font-size:12px;}
+
+  .page{display:none;animation:fade .25s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .lead{color:var(--ink-soft);font-size:13.5px;max-width:58ch;margin:16px 0 0;}
+  .lead b{color:var(--ink);font-weight:700;}
+
+  /* スモーキー⇔クリーン スペクトル */
+  .spec{margin:18px 0 6px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:14px 18px 16px;}
+  .spec .lab{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px;}
+  .spec .bar{position:relative;height:9px;border-radius:6px;background:linear-gradient(90deg,#6E5A31 0%, #C67A22 26%, #C79A38 52%, #A8688A 74%, #7E9A44 100%);}
+  .spec .bar::before,.spec .bar::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-radius:50%;transform:translateY(-50%);}
+  .spec .bar::before{left:-1px;background:#6E5A31;}
+  .spec .bar::after{right:-1px;background:#7E9A44;}
+  .spec .ends{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;}
+  .spec .ends .l{color:var(--amber);font-weight:700;}
+  .spec .ends .r{color:var(--f-light);font-weight:700;}
+  .spec .ends span small{display:block;color:var(--muted);font-weight:400;font-size:10.5px;}
+
+  .venn{margin:14px auto 4px;max-width:600px;}
+  .venn svg{width:100%;height:auto;display:block;}
+  .venn-cap{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:2px;}
+  .venn-cap b{color:var(--gold-deep);font-weight:700;}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:16px 0 4px;font-size:12.5px;color:var(--ink-soft);}
+  .note .h{display:block;color:var(--amber);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px;}
+  .note em{color:var(--gold-deep);font-style:normal;font-weight:700;}
+
+  .intro{color:var(--ink-soft);font-size:13.5px;max-width:60ch;margin:16px 0 20px;}
+  .intro b{color:var(--ink);font-weight:700;}
+  .fam{margin-bottom:22px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--card);}
+  .fam-head{display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff;}
+  .fam-head .name{font-family:"Fraunces",serif;font-size:19px;font-weight:600;}
+  .fam-head .en{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.85;}
+  .fam-head .str{margin-left:auto;font-size:11px;letter-spacing:.1em;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:20px;font-weight:700;}
+  .terms{padding:4px 0;}
+  .term{display:grid;grid-template-columns:210px 1fr;gap:16px;padding:11px 16px;border-top:1px solid var(--line-soft);}
+  .term:first-child{border-top:none;}
+  .term .kw{font-size:15.5px;font-weight:700;color:var(--ink);font-family:"Fraunces",serif;}
+  .term .en{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:1px;}
+  .term .mean{font-size:13.5px;color:var(--ink);}
+  .term .ex{font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
+  .term .ex .l{color:var(--amber);font-weight:700;font-size:10px;letter-spacing:.12em;margin-right:6px;}
+
+  /* lock screen */
+  .lock{max-width:380px;margin:40px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:34px 28px;}
+  .lock .ic{font-size:34px;}
+  .lock h2{font-family:"Fraunces",serif;font-size:22px;color:var(--ink);margin:8px 0 4px;font-weight:600;}
+  .lock p{font-size:12.5px;color:var(--muted);margin-bottom:18px;}
+  .lock .field{display:flex;gap:8px;}
+  .lock input{flex:1;font-family:"Noto Sans JP",sans-serif;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:7px;background:var(--paper-2);color:var(--ink);}
+  .lock input:focus{outline:2px solid var(--amber);outline-offset:1px;}
+  .lock button{appearance:none;border:none;background:var(--ink);color:#fff;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:14px;padding:10px 18px;border-radius:7px;cursor:pointer;}
+  .lock button:hover{background:#000;}
+  .lock .err{color:#B4462E;font-size:12px;margin-top:10px;min-height:16px;font-weight:700;}
+  .lock .hint{margin-top:16px;font-size:11px;color:var(--muted);}
+
+  .staffbar{display:inline-block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#fff;background:var(--ink);padding:4px 12px;border-radius:4px;margin-bottom:10px;}
+  .brand{display:flex;align-items:baseline;gap:8px;font-size:13px;padding:10px 16px;border-top:1px solid var(--line-soft);}
+  .brand .sw{width:12px;height:12px;border-radius:50%;flex:none;position:relative;top:3px;}
+  .brand .bn{font-family:"Fraunces",serif;font-weight:600;color:var(--ink);white-space:nowrap;}
+  .brand .bv{color:var(--ink-soft);}
+  .brandbox{border:1px solid var(--line);border-radius:9px;background:var(--card);overflow:hidden;margin-top:10px;}
+
+  .foot{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+  .foot .msg{font-size:12px;color:var(--ink-soft);max-width:60ch;}
+  .foot .msg b{color:var(--gold-deep);font-weight:700;}
+  .foot .sig{font-family:"Fraunces",serif;font-size:15px;color:var(--gold-deep);letter-spacing:.16em;font-weight:600;cursor:default;user-select:none;}
+
+  @media (max-width:560px){.sheet{padding:26px 18px;}h1{font-size:25px;}.term{grid-template-columns:1fr;gap:4px;}}
+  @media print{
+    body{padding:0;background:#fff;}
+    .sheet{border:none;border-radius:0;max-width:none;background:#fff;}
+    .tabs{display:none;}
+    .page{display:block !important;page-break-inside:avoid;}
+    .page + .page{page-break-before:always;padding-top:8px;}
+    #staff{display:none !important;}
+    body.staff-unlocked #staff{display:block !important;}
+    #lockScreen{display:none !important;}
+    @page{size:A4;margin:11mm;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="eyebrow">BAR SPEC <span class="dot">◆</span> 香りの教室 <span class="dot">◆</span> 反対側の一枚</div>
+  <h1>クリーン・華やか 香りの教室
+    <span class="en">The Clean Side — chart, glossary &amp; staff</span>
+  </h1>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-page="chart"><span class="n">01</span>相関図</button>
+    <button class="tab" data-page="words"><span class="n">02</span>香りの言葉</button>
+    <button class="tab locked" data-page="staff"><span class="lk">🔒</span>スタッフ用</button>
+  </div>
+
+  <!-- ============ PAGE 1: CHART ============ -->
+  <div class="page active" id="chart">
+    <p class="lead">「スモーキーの逆は？」— 一語の反意語はありません。ここは<b>表情（香味）の軸</b>で、煙の反対側にある“澄んだ・華やかな”世界。4つの家族は<b>重なり合う連続体</b>で、中心に近いほど洗練された軽やかさになります。</p>
+
+    <div class="spec">
+      <div class="lab">表情の軸 — Expression Axis</div>
+      <div class="bar"></div>
+      <div class="ends">
+        <span class="l">スモーキー<small>焚いた・纏う。重厚で余韻が長い</small></span>
+        <span class="r" style="text-align:right">クリーン系<small>澄んだ・華やか。軽快で引き際が早い</small></span>
+      </div>
+    </div>
+
+    <div class="venn">
+      <svg viewBox="0 0 700 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="相関図">
+        <circle cx="350" cy="330" r="300" fill="none" stroke="rgba(120,95,40,.30)" stroke-width="1.2" stroke-dasharray="3 7"/>
+        <text x="350" y="30" text-anchor="middle" font-size="12" letter-spacing="4" fill="#8A7E68">す べ て ノ ン ピ ー ト の 世 界</text>
+        <g style="mix-blend-mode:multiply">
+          <circle cx="350" cy="215" r="150" fill="#A8688A" opacity=".28"/>
+          <circle cx="500" cy="330" r="150" fill="#C9762A" opacity=".28"/>
+          <circle cx="350" cy="445" r="150" fill="#7E9A44" opacity=".28"/>
+          <circle cx="200" cy="330" r="150" fill="#4E8A86" opacity=".28"/>
+        </g>
+        <g fill="none" stroke-width="1.6">
+          <circle cx="350" cy="215" r="150" stroke="#8A5271"/>
+          <circle cx="500" cy="330" r="150" stroke="#B4661B"/>
+          <circle cx="350" cy="445" r="150" stroke="#68812E"/>
+          <circle cx="200" cy="330" r="150" stroke="#3A736F"/>
+        </g>
+        <circle cx="350" cy="330" r="3.5" fill="#221C14"/>
+        <g text-anchor="middle" style="paint-order:stroke;stroke:#FBF7EE;stroke-width:3.5px;stroke-linejoin:round;">
+          <text x="350" y="118" font-size="19" font-weight="700" fill="#221C14" font-family="Fraunces,serif">フローラル</text>
+          <text x="350" y="135" font-size="10" letter-spacing="2.5" fill="#8A5271">FLORAL</text>
+          <text x="596" y="326" font-size="19" font-weight="700" fill="#221C14" font-family="Fraunces,serif">フルーティー</text>
+          <text x="596" y="343" font-size="10" letter-spacing="2.5" fill="#B4661B">FRUITY</text>
+          <text x="350" y="540" font-size="19" font-weight="700" fill="#221C14" font-family="Fraunces,serif">ライト／繊細</text>
+          <text x="350" y="557" font-size="10" letter-spacing="2.5" fill="#68812E">LIGHT</text>
+          <text x="104" y="326" font-size="19" font-weight="700" fill="#221C14" font-family="Fraunces,serif">クリーン</text>
+          <text x="104" y="343" font-size="10" letter-spacing="2.5" fill="#3A736F">CLEAN</text>
+        </g>
+      </svg>
+    </div>
+    <p class="venn-cap">上半分＝<b>何が香るか（アロマ）</b>／下半分＝<b>どう感じるか（質感）</b>。円が重なる部分＝両方を感じるゾーン。</p>
+    <div class="note"><span class="h">香りの言葉とは</span>香りの正体は化学物質ですが、人は<em>過去に嗅いだ記憶</em>に置き換えて感じます。テイスティング用語は、その<em>記憶のラベル</em>。同じ香りでも人により言葉が変わり、優劣はありません。用語の意味は<em>「香りの言葉」タブ</em>へ。</div>
+  </div>
+
+  <!-- ============ PAGE 2: WORDS ============ -->
+  <div class="page" id="words">
+    <p class="intro">煙の反対側の<b>表現（カタカナ）</b>を4家族ごとに整理。<b>表現 → 英語 → 意味 → 身近な例</b>の順。<b>上2家族＝香り／下2家族＝質感</b>です。</p>
+
+    <section class="fam"><div class="fam-head" style="background:var(--f-fruit)"><span class="name">フルーティー系</span><span class="en">Fruity</span><span class="str">香り</span></div><div class="terms">
+      <div class="term"><div><span class="kw">フルーティー</span><span class="en">fruity</span></div><div><div class="mean">果実を思わせる香味の総称</div><div class="ex"><span class="l">例</span>りんご、洋梨</div></div></div>
+      <div class="term"><div><span class="kw">オーチャード</span><span class="en">orchard fruit</span></div><div><div class="mean">木になる果実の（新鮮系）</div><div class="ex"><span class="l">例</span>青りんご、洋梨、白桃</div></div></div>
+      <div class="term"><div><span class="kw">シトラス</span><span class="en">citrus</span></div><div><div class="mean">柑橘の、爽やかな酸</div><div class="ex"><span class="l">例</span>レモン、オレンジの皮</div></div></div>
+      <div class="term"><div><span class="kw">トロピカル</span><span class="en">tropical</span></div><div><div class="mean">南国果実の、甘く濃い</div><div class="ex"><span class="l">例</span>パイナップル、バナナ、マンゴー</div></div></div>
+      <div class="term"><div><span class="kw">ベリー</span><span class="en">berry / jammy</span></div><div><div class="mean">赤い実・ジャムの</div><div class="ex"><span class="l">例</span>いちご、ラズベリー</div></div></div>
+      <div class="term"><div><span class="kw">ドライフルーツ</span><span class="en">dried fruit</span></div><div><div class="mean">干した果実の（シェリー樽由来）</div><div class="ex"><span class="l">例</span>レーズン、いちじく、デーツ</div></div></div>
+    </div></section>
+
+    <section class="fam"><div class="fam-head" style="background:var(--f-floral)"><span class="name">フローラル系</span><span class="en">Floral</span><span class="str">香り</span></div><div class="terms">
+      <div class="term"><div><span class="kw">フローラル</span><span class="en">floral</span></div><div><div class="mean">花全般の、華やかな</div><div class="ex"><span class="l">例</span>花束、野花</div></div></div>
+      <div class="term"><div><span class="kw">ヴァイオレット</span><span class="en">violet</span></div><div><div class="mean">すみれの、上品な</div><div class="ex"><span class="l">例</span>すみれの花、菫の砂糖菓子</div></div></div>
+      <div class="term"><div><span class="kw">ローズ</span><span class="en">rose</span></div><div><div class="mean">バラの</div><div class="ex"><span class="l">例</span>バラの花びら、ローズウォーター</div></div></div>
+      <div class="term"><div><span class="kw">パフューム</span><span class="en">perfumed</span></div><div><div class="mean">香水のような、化粧品的</div><div class="ex"><span class="l">例</span>香水、化粧品</div></div></div>
+      <div class="term"><div><span class="kw">エルダーフラワー</span><span class="en">elderflower</span></div><div><div class="mean">白い小花の甘い香り</div><div class="ex"><span class="l">例</span>エルダーフラワーの飲料</div></div></div>
+      <div class="term"><div><span class="kw">グラッシー</span><span class="en">grassy</span></div><div><div class="mean">青草・刈った草の（フレッシュ寄り）</div><div class="ex"><span class="l">例</span>刈りたての芝、青い茎</div></div></div>
+    </div></section>
+
+    <section class="fam"><div class="fam-head" style="background:var(--f-clean)"><span class="name">クリーン系</span><span class="en">Clean</span><span class="str">質感</span></div><div class="terms">
+      <div class="term"><div><span class="kw">クリーン</span><span class="en">clean</span></div><div><div class="mean">雑味がなく澄んだ、透明感</div><div class="ex"><span class="l">例</span>混じり気のない蒸留香</div></div></div>
+      <div class="term"><div><span class="kw">モルティ</span><span class="en">malty</span></div><div><div class="mean">麦芽の、麦の穀物甘</div><div class="ex"><span class="l">例</span>麦茶、シリアル</div></div></div>
+      <div class="term"><div><span class="kw">シリアル</span><span class="en">cereal / biscuit</span></div><div><div class="mean">穀物・焼き菓子の</div><div class="ex"><span class="l">例</span>ビスケット、乾いたパン</div></div></div>
+      <div class="term"><div><span class="kw">ミネラル</span><span class="en">mineral / flinty</span></div><div><div class="mean">鉱物的、火打石の</div><div class="ex"><span class="l">例</span>濡れた石、湧き水</div></div></div>
+      <div class="term"><div><span class="kw">クリスプ</span><span class="en">crisp</span></div><div><div class="mean">パリッと澄んだ、キレのある</div><div class="ex"><span class="l">例</span>冷えた白ワイン、青りんごの酸</div></div></div>
+      <div class="term"><div><span class="kw">フレッシュ</span><span class="en">fresh</span></div><div><div class="mean">爽やか、新鮮な</div><div class="ex"><span class="l">例</span>洗いたてのリネン、朝の空気</div></div></div>
+    </div></section>
+
+    <section class="fam"><div class="fam-head" style="background:var(--f-light)"><span class="name">ライト／繊細系</span><span class="en">Light / Delicate</span><span class="str">質感</span></div><div class="terms">
+      <div class="term"><div><span class="kw">ライト</span><span class="en">light</span></div><div><div class="mean">軽いボディ、軽快な</div><div class="ex"><span class="l">例</span>軽い口当たり、水のような澄み</div></div></div>
+      <div class="term"><div><span class="kw">デリケート</span><span class="en">delicate</span></div><div><div class="mean">繊細な、たおやかな</div><div class="ex"><span class="l">例</span>ほのかな香り、控えめな余韻</div></div></div>
+      <div class="term"><div><span class="kw">ソフト</span><span class="en">soft</span></div><div><div class="mean">柔らかな口当たり</div><div class="ex"><span class="l">例</span>まろやかな水、優しい舌ざわり</div></div></div>
+      <div class="term"><div><span class="kw">スムース</span><span class="en">smooth</span></div><div><div class="mean">なめらかで角がない</div><div class="ex"><span class="l">例</span>すべらかなクリーム</div></div></div>
+      <div class="term"><div><span class="kw">メロー</span><span class="en">mellow</span></div><div><div class="mean">まろやかに熟れた、丸い</div><div class="ex"><span class="l">例</span>熟した果実、角の取れた甘み</div></div></div>
+    </div></section>
+  </div>
+
+  <!-- ============ PAGE 3: STAFF (locked) ============ -->
+  <div class="page" id="staff">
+
+    <div class="lock" id="lockScreen">
+      <div class="ic">🔒</div>
+      <h2>スタッフ用ページ</h2>
+      <p>銘柄情報を含みます。パスワードを入力してください。</p>
+      <div class="field">
+        <input type="password" id="pw" placeholder="パスワード" autocomplete="off" inputmode="text">
+        <button id="unlockBtn">開く</button>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="hint">※ 内部教育用。お客様の前では開かないでください。</div>
+    </div>
+
+    <div id="staffContent" hidden>
+      <span class="staffbar">Staff Reference ・ 社外持ち出し不可</span>
+      <p class="lead"><b>◆＝代表銘柄のおおよその位置</b>。同じ銘柄が複数の家族にまたがるのが普通なので、接客では「この辺りの香り」と<b>幅を持って</b>伝えてください。</p>
+
+      <div class="venn">
+        <svg viewBox="0 0 700 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="相関図（銘柄入り）">
+          <circle cx="350" cy="330" r="300" fill="none" stroke="rgba(120,95,40,.30)" stroke-width="1.2" stroke-dasharray="3 7"/>
+          <text x="350" y="30" text-anchor="middle" font-size="12" letter-spacing="4" fill="#8A7E68">す べ て ノ ン ピ ー ト の 世 界</text>
+          <g style="mix-blend-mode:multiply">
+            <circle cx="350" cy="215" r="150" fill="#A8688A" opacity=".24"/>
+            <circle cx="500" cy="330" r="150" fill="#C9762A" opacity=".24"/>
+            <circle cx="350" cy="445" r="150" fill="#7E9A44" opacity=".24"/>
+            <circle cx="200" cy="330" r="150" fill="#4E8A86" opacity=".24"/>
+          </g>
+          <g fill="none" stroke-width="1.6">
+            <circle cx="350" cy="215" r="150" stroke="#8A5271"/>
+            <circle cx="500" cy="330" r="150" stroke="#B4661B"/>
+            <circle cx="350" cy="445" r="150" stroke="#68812E"/>
+            <circle cx="200" cy="330" r="150" stroke="#3A736F"/>
+          </g>
+          <g text-anchor="middle" style="paint-order:stroke;stroke:#FBF7EE;stroke-width:3.5px;stroke-linejoin:round;">
+            <text x="350" y="104" font-size="17" font-weight="700" fill="#221C14" font-family="Fraunces,serif">フローラル</text>
+            <text x="350" y="120" font-size="9" letter-spacing="2.5" fill="#8A5271">FLORAL</text>
+            <text x="608" y="322" font-size="17" font-weight="700" fill="#221C14" font-family="Fraunces,serif">フルーティー</text>
+            <text x="608" y="338" font-size="9" letter-spacing="2.5" fill="#B4661B">FRUITY</text>
+            <text x="350" y="556" font-size="17" font-weight="700" fill="#221C14" font-family="Fraunces,serif">ライト／繊細</text>
+            <text x="350" y="572" font-size="9" letter-spacing="2.5" fill="#68812E">LIGHT</text>
+            <text x="92" y="322" font-size="17" font-weight="700" fill="#221C14" font-family="Fraunces,serif">クリーン</text>
+            <text x="92" y="338" font-size="9" letter-spacing="2.5" fill="#3A736F">CLEAN</text>
+          </g>
+          <circle cx="350" cy="330" r="3.5" fill="#221C14"/>
+          <g font-size="11" font-weight="700" fill="#221C14" style="paint-order:stroke;stroke:#FBF7EE;stroke-width:3px;stroke-linejoin:round;">
+            <g fill="#9A7822" stroke="#FBF7EE" stroke-width="1.5">
+              <circle cx="388" cy="238" r="4"/>   <!-- グレンモーレンジィ 花×果 -->
+              <circle cx="322" cy="250" r="4"/>   <!-- リンクウッド 花 -->
+              <circle cx="292" cy="196" r="4"/>   <!-- ローズバンク 花 -->
+              <circle cx="470" cy="256" r="4"/>   <!-- グレンフィディック 果 -->
+              <circle cx="512" cy="330" r="4"/>   <!-- グレンドロナック 果(濃) -->
+              <circle cx="456" cy="392" r="4"/>   <!-- 山崎 果×ライト -->
+              <circle cx="300" cy="404" r="4"/>   <!-- グレングラント クリーン×ライト -->
+              <circle cx="236" cy="360" r="4"/>   <!-- 知多 クリーン -->
+              <circle cx="252" cy="288" r="4"/>   <!-- グレンキンチー 花×クリーン -->
+              <circle cx="326" cy="452" r="4"/>   <!-- オーヘントッシャン ライト中央 -->
+            </g>
+            <text x="396" y="235" text-anchor="start">グレンモーレンジィ</text>
+            <text x="314" y="247" text-anchor="end">リンクウッド</text>
+            <text x="284" y="186" text-anchor="end">ローズバンク</text>
+            <text x="478" y="253" text-anchor="start">グレンフィディック</text>
+            <text x="520" y="333" text-anchor="start">グレンドロナック</text>
+            <text x="464" y="395" text-anchor="start">山崎</text>
+            <text x="292" y="418" text-anchor="end">グレングラント</text>
+            <text x="228" y="363" text-anchor="end">知多</text>
+            <text x="244" y="285" text-anchor="end">グレンキンチー</text>
+            <text x="334" y="470" text-anchor="start">オーヘントッシャン</text>
+          </g>
+        </svg>
+      </div>
+      <p class="venn-cap"><b>◆＝代表銘柄の位置（目安）</b>。ボトル・熟成・樽で表情は変わります。</p>
+
+      <div class="note"><span class="h">スタッフ向けメモ</span>位置・分類は<em>あくまで目安</em>。同じ蒸溜所でも<em>スタンダード／樽違い／熟成</em>で表情が変わります。<em>シェリー樽</em>はフルーティーの中でも「ドライフルーツ寄り（濃い）」、<em>バーボン樽</em>は「オーチャード・シトラス寄り（軽い）」と覚えると案内しやすいです。<em>ローランド三蒸溜（オーヘントッシャン等）</em>＝軽快・繊細の教科書。<em>スモーキーが苦手なお客様</em>には、この一枚の中心（＝軽やかで澄んだ果実・花）から入るのが安全です。</div>
+
+      <div class="brandbox">
+        <div class="brand"><span class="sw" style="background:var(--f-fruit)"></span><span class="bn">フルーティー系</span><span class="bv">グレンフィディック（洋梨） ／ グレンリベット ／ 山崎 ／ グレンドロナック（ドライフルーツ・シェリー）</span></div>
+        <div class="brand"><span class="sw" style="background:var(--f-floral)"></span><span class="bn">フローラル系</span><span class="bv">ローズバンク ／ グレンキンチー ／ リンクウッド ／ グレンモーレンジィ（花×柑橘）</span></div>
+        <div class="brand"><span class="sw" style="background:var(--f-clean)"></span><span class="bn">クリーン系</span><span class="bv">グレングラント ／ オーヘントッシャン ／ 知多（グレーン）</span></div>
+        <div class="brand"><span class="sw" style="background:var(--f-light)"></span><span class="bn">ライト／繊細系</span><span class="bv">オーヘントッシャン ／ グレンキンチー ／ ローランド全般 ／ 多くのジャパニーズ</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <div class="msg"><b>使い方 —</b> タブで切り替え。印刷すると公開2ページが出ます（スタッフ面は解錠中のみ）。「ピート・スモーク」の対になる一枚です。</div>
+    <div class="sig" id="sig">Bar SPEC</div>
+  </div>
+
+</div>
+
+<script>
+  /* =========================================================
+     ▼ 設定：ここを書き換えるとパスワードが変わります
+       （ピート・スモーク版と同じにしておくと、スタッフは
+         1つのパスワードで両方を開けます）
+     ========================================================= */
+  var STAFF_PASSWORD = "spec123";
+
+  (function(){
+    var tabs = document.querySelectorAll('.tab');
+    var pages = document.querySelectorAll('.page');
+    function show(id){
+      pages.forEach(function(p){ p.classList.toggle('active', p.id===id); });
+      tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.page===id); });
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.page); }); });
+
+    var content = document.getElementById('staffContent');
+    var lock = document.getElementById('lockScreen');
+    var pw = document.getElementById('pw');
+    var err = document.getElementById('err');
+    var staffTab = document.querySelector('.tab[data-page="staff"]');
+
+    function unlock(){
+      content.hidden = false;
+      lock.style.display = 'none';
+      document.body.classList.add('staff-unlocked');
+      if(staffTab){ staffTab.classList.remove('locked'); staffTab.querySelector('.lk').textContent='🔓'; }
+    }
+    function tryUnlock(){
+      if(pw.value === STAFF_PASSWORD){ err.textContent=''; unlock(); }
+      else { err.textContent = 'パスワードが違います'; pw.select(); }
+    }
+    document.getElementById('unlockBtn').addEventListener('click', tryUnlock);
+    pw.addEventListener('keydown', function(e){ if(e.key==='Enter') tryUnlock(); });
+
+    /* 右下の「Bar SPEC」を1.5秒以内に5回タップでも解錠 */
+    var sig = document.getElementById('sig'), taps=0, timer=null;
+    sig.addEventListener('click', function(){
+      taps++;
+      clearTimeout(timer);
+      timer = setTimeout(function(){ taps=0; }, 1500);
+      if(taps>=5){ taps=0; show('staff'); unlock(); }
+    });
+  })();
+</script>
+</body>
+</html>
