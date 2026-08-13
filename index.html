@@ -101,6 +101,11 @@
   .foot .msg b{color:var(--gold-deep);font-weight:700;}
   .foot .sig{font-family:"Fraunces",serif;font-size:15px;color:var(--gold-deep);letter-spacing:.16em;font-weight:600;cursor:default;user-select:none;}
 
+  .hubwrap{margin-top:26px;text-align:center;}
+  .hubbtn{display:inline-flex;align-items:center;gap:7px;font-family:"Noto Sans JP",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--gold-deep);text-decoration:none;border:1px solid var(--line);border-radius:22px;padding:9px 20px;background:var(--card);transition:.2s;}
+  .hubbtn:hover{border-color:var(--amber);color:var(--amber);}
+  .hubbtn:focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+
   @media (max-width:560px){.sheet{padding:26px 18px;}h1{font-size:25px;}.term{grid-template-columns:1fr;gap:4px;}}
   @media print{
     body{padding:0;background:#fff;}
@@ -111,6 +116,7 @@
     #staff{display:none !important;}
     body.staff-unlocked #staff{display:block !important;}
     #lockScreen{display:none !important;}
+    .hubwrap{display:none !important;}
     @page{size:A4;margin:11mm;}
   }
 </style>
@@ -126,7 +132,6 @@
   <div class="tabs" role="tablist">
     <button class="tab on" data-page="chart"><span class="n">01</span>相関図</button>
     <button class="tab" data-page="words"><span class="n">02</span>香りの言葉</button>
-    <button class="tab locked" data-page="staff"><span class="lk">🔒</span>スタッフ用</button>
   </div>
 
   <!-- ============ PAGE 1: CHART ============ -->
@@ -301,6 +306,10 @@
 
   </div>
 
+  <div class="hubwrap">
+    <a class="hubbtn" href="https://amber-palette-hub.vercel.app/">← Amber Palette Hub に戻る</a>
+  </div>
+
   <div class="foot">
     <div class="msg"><b>使い方 —</b> タブで切り替え。印刷すると公開2ページが出ます（スタッフ面は解錠中のみ）。「ピート・スモーク」の対になる一枚です。</div>
     <div class="sig" id="sig">Bar SPEC</div>
@@ -344,13 +353,18 @@
     document.getElementById('unlockBtn').addEventListener('click', tryUnlock);
     pw.addEventListener('keydown', function(e){ if(e.key==='Enter') tryUnlock(); });
 
-    /* 右下の「Bar SPEC」を1.5秒以内に5回タップでも解錠 */
+    /* 右下の「Bar SPEC」を1.5秒以内に5回タップ → スタッフ面を"呼び出す"だけ。
+       中身を見るにはパスワードが必要。隠しコマンドを知られても、パスなしでは開かない。 */
     var sig = document.getElementById('sig'), taps=0, timer=null;
     sig.addEventListener('click', function(){
       taps++;
       clearTimeout(timer);
       timer = setTimeout(function(){ taps=0; }, 1500);
-      if(taps>=5){ taps=0; show('staff'); unlock(); }
+      if(taps>=5){
+        taps=0;
+        show('staff');
+        if(!document.body.classList.contains('staff-unlocked')){ pw.value=''; pw.focus(); }
+      }
     });
   })();
 </script>
